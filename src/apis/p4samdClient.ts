@@ -107,13 +107,14 @@ export class P4samdClient {
     return await res.body.json() as Risk
   }
 
-  async listTests (systemVersion: string, length: number, skip: number, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[]): Promise<GetTestsApiResponse> {
+  async listTests (versionFilter: string, systemVersion?: string, length?: number, skip?: number, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[], testSuiteId?: string): Promise<GetTestsApiResponse> {
     const res = await request(
       `${this.#p4samdUrl}/p4samd-m2m/tests`,
       {
         method: 'GET',
         query: {
-          systemVersion,
+          versionFilter,
+          ...systemVersion && { systemVersion },
           length,
           skip,
           ...search && { search },
@@ -121,6 +122,7 @@ export class P4samdClient {
           ...type && { type: type.join(',') },
           ...executionMode && { executionMode: executionMode.join(',') },
           ...outcome && { outcome: outcome.join(',') },
+          ...testSuiteId && { testSuiteId },
         },
         headers: { secret: this.#apiKey },
       },

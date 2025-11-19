@@ -33,7 +33,7 @@ export interface IAPIClient {
   getRequirementById (id: string): Promise<Requirement>
   listRisks (systemVersion: string, length?: number, skip?: number, sort?: string, search?: string): Promise<GetRisksApiResponse>
   getRiskById (id: string): Promise<Risk>
-  listTests(systemVersion: string, length?: number, skip?: number, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[]): Promise<GetTestsApiResponse>
+  listTests(versionFilter: string, systemVersion?: string, length?: number, skip?: number, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[], testSuiteId?: string): Promise<GetTestsApiResponse>
   getTestById (id: string): Promise<Test>
   listChangeRequests(systemVersion: string, length?: number, skip?: number, sort?: string, search?: string, classification?: string[]): Promise<GetChangeRequestsApiResponse>
   getChangeRequestById (id: string): Promise<ChangeRequest>
@@ -78,8 +78,8 @@ export class APIClient implements IAPIClient {
     return this.#p4samdClient.getRiskById(id)
   }
 
-  async listTests (systemVersion: string, length = 10, skip = 0, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[]): Promise<GetTestsApiResponse> {
-    return this.#p4samdClient.listTests(systemVersion, length, skip, sort, search, type, executionMode, outcome)
+  async listTests (versionFilter: string, systemVersion?: string, length?: number, skip?: number, sort?: string, search?: string, type?: string[], executionMode?: string[], outcome?: string[], testSuiteId?: string): Promise<GetTestsApiResponse> {
+    return this.#p4samdClient.listTests(versionFilter, systemVersion, length, skip, sort, search, type, executionMode, outcome, testSuiteId)
   }
 
   async getTestById (id: string): Promise<Test> {

@@ -74,3 +74,9 @@ export enum TestExecutionsOutcomes {
   Failed = 'failed',
   RunFailed = 'run-failed',
 }
+
+export enum TestVersionFilters {
+  ALL = 'all',
+  CURRENT_VERSION = 'currentVersion',
+  REGRESSION = 'regression',
+}

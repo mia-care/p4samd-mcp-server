@@ -4,14 +4,15 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 
 import { paramsDescriptions, toolNames, toolsDescriptions } from '../../descriptions'
-import { TestExecutionModes, TestOutcomes, TestSortOptions, TestTypes } from '../../../apis/enums'
+import { TestExecutionModes, TestOutcomes, TestSortOptions, TestTypes, TestVersionFilters } from '../../../apis/enums'
 
 export function registerListTestsTool (server: McpServer, client: IAPIClient) {
   server.tool(
     toolNames.LIST_TESTS,
     toolsDescriptions.LIST_TESTS,
     {
-      systemVersion: z.string().describe(paramsDescriptions.SYSTEM_VERSION_NAME),
+      versionFilter: z.nativeEnum(TestVersionFilters).describe(paramsDescriptions.VERSION_FILTER),
+      systemVersion: z.string().optional().describe(paramsDescriptions.SYSTEM_VERSION_NAME),
       length: z.number().optional().describe(paramsDescriptions.LENGTH),
       skip: z.number().optional().describe(paramsDescriptions.SKIP),
       sort: z.nativeEnum(TestSortOptions).optional().describe(paramsDescriptions.SORT),
@@ -19,10 +20,12 @@ export function registerListTestsTool (server: McpServer, client: IAPIClient) {
       type: z.array(z.nativeEnum(TestTypes)).optional().describe(paramsDescriptions.TEST_TYPE),
       executionMode: z.array(z.nativeEnum(TestExecutionModes)).optional().describe(paramsDescriptions.TEST_EXECUTION_MODE),
       outcome: z.array(z.nativeEnum(TestOutcomes)).optional().describe(paramsDescriptions.TEST_OUTCOME),
+      testSuiteId: z.string().optional().describe(paramsDescriptions.TEST_SUITE_ID),
     },
-    async ({ systemVersion, length, skip, sort, search, type, executionMode, outcome }): Promise<CallToolResult> => {
+    async ({ versionFilter, systemVersion, length, skip, sort, search, type, executionMode, outcome, testSuiteId }): Promise<CallToolResult> => {
       try {
         const data = await client.listTests(
+          versionFilter,
           systemVersion,
           length,
           skip,
@@ -31,6 +34,7 @@ export function registerListTestsTool (server: McpServer, client: IAPIClient) {
           type,
           executionMode,
           outcome,
+          testSuiteId,
         )
         return {
           content: [

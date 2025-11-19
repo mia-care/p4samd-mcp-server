@@ -51,7 +51,7 @@ export const toolsDescriptions = {
   LIST_RISKS: `List the Risks for a specific System Version. The API is paginated. I return also the total number of items. You can filter the risks by type and search string.`,
   GET_RISK_BY_ID: `Get a specific Risk by its _id.`,
 
-  LIST_TESTS: `List the Tests for a specific System Version. The API is paginated. I return also the total number of items. You can filter the tests by type and search string.`,
+  LIST_TESTS: `List the Tests for a specific System Version. The API is paginated. I return also the total number of items. You can filter the tests by type  (integration or system), execution mode (manual or automatic), outcome (TO DO, SUCCESS, FAILED), version filter (all, currentVersion, regression) and search string.`,
   GET_TEST_BY_ID: `Get a specific Test by its _id.`,
 
   LIST_CHANGE_REQUESTS: `List the Change Requests for a specific System Version. The API is paginated. I return also the total number of items. You can filter the change requests by classification and search string.`,
@@ -116,4 +116,6 @@ export const paramsDescriptions = {
   TEST_SUITE_EXECUTION_BY_ID: `The unique identifier of the test suite execution to retrieve. This value must be one of the _id fields returned by the ${toolNames.LIST_TEST_SUITES_EXECUTIONS} tool.`,
 
   SOFTWARE_ITEM_ID: `The unique identifier of the software item to retrieve. This value must be one of the _id fields returned by the ${toolNames.LIST_SOFTWARE_ITEMS} tool.`,
+
+  VERSION_FILTER: `The filter to apply on test versions. It can be 'all' to include all test versions, or 'currentVersion' to include only tests relevant to the specified system version, or 'regression' to include only regression tests.`,
 }
